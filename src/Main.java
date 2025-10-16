@@ -21,14 +21,15 @@ public class Main {
 
 
 
-        try{
+        try{ //transferu nejde najít účet
             Bank bank = new Bank();
-            BankAccount honza = new BankAccount("honza",25,65);
+            BankAccount honza = new BankAccount("honza",25,105);
             bank.add(honza);
             BankAccount lukas = new BankAccount("lukas",69,65);
             bank.add(lukas);
-            BankAccount kuba = new BankAccount("uba",42,65);
-            bank.add(kuba);
+
+            bank.transfer(honza, lukas, 100);
+
 
         }
         catch (Exception e) {

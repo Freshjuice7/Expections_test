@@ -8,18 +8,19 @@ public class Bank {
         accounts.add(account);
     }
 
-public void transfer(BankAccount from, BankAccount to, double amount) throws AccountNotFoundException {
+public void transfer(BankAccount from, BankAccount to, double amount) throws AccountNotFoundException,InsufficientFundsException {
+
     for (BankAccount account : accounts) {
-        if(account.equals(from)) {
-            BankAccount a = accounts.get(accounts.indexOf(from));
+        if(account.getAccountNumber() == from.getAccountNumber()) {
+            account.withdraw(amount);
         }
         else {
             throw new AccountNotFoundException("Účet nebyl nalezen!");
         }
     }
     for (BankAccount account : accounts) {
-        if(account.equals(to)) {
-            BankAccount b = accounts.get(accounts.indexOf(to));
+        if(account.getAccountNumber() == to.getAccountNumber()) {
+            account.deposit(amount);
         }
         else {
             throw new AccountNotFoundException("Účet nebyl nalezen!");
